@@ -22,8 +22,8 @@
 
     .home-i:hover,
     .home-i:focus-visible {
-      color: #000;
-      background: #fff;
+      color: #fff;
+      background: #000;
       mix-blend-mode: difference;
     }
 
@@ -87,14 +87,14 @@
       width: min(30vw, 280px);
       min-height: 36vh;
       padding: clamp(18px, 2.4vw, 30px);
-      color: rgba(0, 0, 0, 0.24);
+      color: rgba(255, 255, 255, 0.76);
       font-family: "Times New Roman", Times, serif;
       font-size: clamp(13px, 1.45vw, 20px);
       line-height: 1.15;
       letter-spacing: 0;
       text-transform: lowercase;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       opacity: 0;
       pointer-events: none;
       transform: translate3d(14px, -50%, 0);
@@ -277,7 +277,7 @@
 
           if (distance < Math.min(width, height) * 0.22) {
             const alpha = (1 - distance / (Math.min(width, height) * 0.22)) * 0.12;
-            ctx.strokeStyle = `rgba(0, 0, 0, ${alpha})`;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
