@@ -16,17 +16,16 @@
         }
 
         html {
-            scroll-behavior: smooth;
+            scroll-snap-type: y proximity;
         }
 
         body {
-            min-height: 100vh;
+            --catalog-width: min(94%, 1560px);
+            --gutter: clamp(52px, 9svh, 104px);
+            --mono: "SFMono-Regular", Menlo, Consolas, monospace;
             background: #000;
             color: #fff;
-            font-family: "Times New Roman", Times, serif;
-            font-size: 13px;
-            font-weight: 300;
-            line-height: 1.08;
+            font: 12px/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif;
         }
 
         a {
@@ -46,106 +45,128 @@
             outline-offset: 4px;
         }
 
-        .site-home-i {
+        header,
+        .page-nav {
             position: fixed;
-            left: 50%;
-            top: 50%;
-            z-index: 20;
-            color: #fff;
+            inset-inline: 0;
+            z-index: 2;
+            width: var(--catalog-width);
+            height: var(--gutter);
+            margin-inline: auto;
+            display: grid;
+            align-items: center;
+            background: #000;
+        }
+
+        header {
+            top: 0;
+            grid-template-columns: 1fr auto 1fr;
+        }
+
+        .site-home-i {
+            padding: 8px 12px;
             font-size: 18px;
-            line-height: 1;
-            text-decoration: none;
-            text-transform: lowercase;
-            transform: translate(-50%, -50%);
         }
 
         .brand {
-            position: fixed;
-            left: clamp(34px, 4.6vw, 92px);
-            top: 21vh;
-            z-index: 10;
-            font-size: clamp(22px, 2vw, 36px);
-            font-weight: 300;
-            line-height: 0.9;
-            letter-spacing: 0;
-            text-transform: lowercase;
+            margin: 0;
+            font-size: clamp(22px, 2.1vw, 32px);
+            font-weight: 500;
+            letter-spacing: -0.055em;
         }
 
         .year-nav {
-            position: fixed;
-            left: clamp(36px, 4.7vw, 94px);
-            bottom: 7vh;
-            z-index: 10;
             display: flex;
-            gap: 20px;
+            justify-content: flex-end;
+            gap: clamp(14px, 2vw, 24px);
             margin: 0;
             padding: 0;
             list-style: none;
+            font: 12px var(--mono);
         }
 
-        .year-nav a {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 300;
-            line-height: 1;
+        .page-nav {
+            bottom: 0;
+            grid-auto-flow: column;
+            justify-content: center;
+            font: 12px var(--mono);
         }
 
-        .catalog {
-            margin-left: clamp(260px, 26vw, 520px);
+        .page-nav a {
+            color: #888;
+            padding: 12px 15px;
+        }
+
+        .page-nav a[aria-current],
+        .page-nav a:hover {
+            color: #fff;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        .releases {
+            display: grid;
+            width: var(--catalog-width);
+            margin: auto;
+            min-height: 100svh;
+            padding-block: var(--gutter);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-content: center;
+            row-gap: clamp(48px, min(12vw, 19svh), 188px);
+            column-gap: min(7vw, 130px);
+            scroll-snap-align: start;
         }
 
         .product {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: minmax(250px, 330px) minmax(520px, 1fr);
-            align-items: stretch;
+            display: flex;
+            align-items: center;
+            gap: min(2.4vw, 40px);
+            scroll-margin-top: var(--gutter);
+        }
+
+        /* Mirror the artwork both across the center and down each column. */
+        .product:nth-child(2),
+        .product:nth-child(3) {
+            flex-direction: row-reverse;
         }
 
         .product-copy {
-            align-self: center;
-            max-width: 310px;
-            padding: 11vh 28px 11vh 0;
-            font-weight: 300;
+            flex: 1 1 0;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            column-gap: 6px;
+            align-items: baseline;
         }
 
-        .product-kicker {
-            position: relative;
-            margin: 0 0 16px;
-        }
-
-        .product-kicker::before {
-            content: "";
-            position: absolute;
-            left: -14px;
-            top: 0.45em;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: currentColor;
-        }
-
-        .product-copy h1,
-        .product-copy h2 {
-            margin: 0 0 17px;
-            font: inherit;
-        }
-
-        .product-copy p {
-            margin: 0 0 17px;
-        }
-
-        .credits {
-            color: #999;
+        .product-copy time {
+            display: block;
+            justify-self: start;
+            color: #aaa;
+            font: 11px/1.3 var(--mono);
             text-transform: lowercase;
         }
 
+        .product-copy h2 {
+            grid-column: 1 / -1;
+            margin: 8px 0 16px;
+            font-size: clamp(16px, 1.4vw, 20px);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.16;
+            text-wrap: balance;
+            overflow-wrap: anywhere;
+        }
+
         .player {
+            grid-column: 1 / -1;
             position: relative;
+            overflow: clip;
+            overflow-clip-margin: 8px;
             display: grid;
-            grid-template-columns: auto 1fr;
+            grid-template-columns: auto minmax(0, 1fr);
             align-items: center;
             gap: 4px 12px;
-            margin: 0 0 22px;
         }
 
         .player-toggle {
@@ -233,173 +254,382 @@
         }
 
         .sc-frame {
+            /* SoundCloud needs room to draw its waveform, even with custom controls. */
             position: absolute;
-            width: 1px;
-            height: 1px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 166px;
             border: 0;
             opacity: 0;
             pointer-events: none;
         }
 
         .player-time {
-            font-size: 11px;
+            font: 11px var(--mono);
             color: #999;
             font-variant-numeric: tabular-nums;
         }
 
         .stream {
-            margin-top: 0;
+            grid-area: 1 / 2;
+            margin: 0;
             color: #999;
             text-transform: lowercase;
         }
 
         .stream a {
-            color: #fff;
+            color: #aaa;
         }
 
         .product-photo {
-            margin: 0;
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            padding: clamp(26px, 4vw, 72px);
-            background: #0a0a0a;
-        }
-
-        .product-photo img {
             display: block;
-            width: 100%;
-            height: 100%;
-            max-height: 82vh;
+            flex: none;
+            width: min(13vw, 144px);
+            height: auto;
+            aspect-ratio: 1;
             object-fit: contain;
         }
 
-        .product:nth-child(even) .product-photo {
-            background: #000;
+        @media (max-width: 900px) {
+            body {
+                --gutter: clamp(48px, 8svh, 76px);
+            }
+
+            .product-copy time,
+            .player-time {
+                font-size: clamp(9px, 1.7vw, 10px);
+            }
+
+            .product-copy h2 {
+                font-size: 14px;
+                margin: 5px 0 12px;
+            }
+
+            .player {
+                gap: 2px 8px;
+            }
+
+            .player-toggle {
+                width: 28px;
+                height: 28px;
+            }
+
+            .player-toggle svg {
+                width: 10px;
+                height: 10px;
+            }
+
+            .stream {
+                font-size: 10px;
+            }
         }
 
-        @media (max-width: 980px) {
-            body {
-                font-size: 12px;
-            }
-
-            .brand,
-            .year-nav {
-                position: static;
-            }
-
-            .brand {
-                display: inline-block;
-                margin: 22px 22px 28px;
-            }
-
-            .year-nav {
-                flex-direction: row;
-                gap: 18px;
-                margin: 0 22px 28px;
-                writing-mode: horizontal-tb;
-            }
-
-            .catalog {
-                margin-left: 0;
+        @media (max-width: 559px) {
+            .releases {
+                column-gap: 5vw;
+                row-gap: clamp(56px, 12svh, 110px);
             }
 
             .product {
-                min-height: auto;
-                grid-template-columns: 1fr;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 14vw;
+                grid-template-rows: auto auto max-content;
+                gap: 0 2vw;
+            }
+
+            .product:nth-child(2),
+            .product:nth-child(3) {
+                grid-template-columns: 14vw minmax(0, 1fr);
+                --art-column: 1;
+                --text-column: 2;
             }
 
             .product-copy {
-                max-width: 420px;
-                padding: 0 22px 28px;
-            }
-
-            .product-kicker::before {
-                left: -10px;
+                display: contents;
             }
 
             .product-photo {
-                min-height: 62vh;
-                padding: 24px;
+                grid-area: 1 / var(--art-column, 2) / 3;
+                width: 100%;
             }
 
-            .product-photo img {
-                max-height: 58vh;
+            .product-copy time,
+            .product-copy h2 {
+                grid-column: var(--text-column, 1);
+            }
+
+            .product-copy time {
+                align-self: end;
+                font-size: clamp(9px, 2.5vw, 11px);
+                letter-spacing: -0.025em;
+            }
+
+            .product-copy h2 {
+                align-self: start;
+                font-size: clamp(12px, 3.3vw, 14px);
+                margin: 4px 0 0;
+            }
+
+            .player,
+            .stream {
+                grid-area: 3 / 1 / 4 / -1;
+                margin-top: 12px;
+            }
+
+            .player {
+                column-gap: 5px;
+            }
+
+            .player-toggle {
+                grid-row: 1;
+                width: 24px;
+                height: 24px;
+            }
+
+            .player-time {
+                grid-column: 1 / -1;
+                font-size: 9px;
+                justify-self: start;
+            }
+
+            .stream {
+                align-self: end;
+                justify-self: end;
+                position: relative;
+                font-size: 9px;
             }
         }
     </style>
 </head>
 <body>
-    <a class="site-home-i" href="index.html">i</a>
-
-    <a class="brand" href="index.html">consume</a>
-
-    <nav aria-label="release years">
-        <ul class="year-nav">
-            <li><a href="#releases-2026">2026</a></li>
-        </ul>
-    </nav>
+    <header>
+        <h1 class="brand"><a href="index.html">consume</a></h1>
+        <a class="site-home-i" href="index.html" aria-label="Back to home">i</a>
+        <nav aria-label="Release years">
+            <ul class="year-nav">
+                <li><a href="#releases-2026">2026</a></li>
+                <li><a href="#releases-2025">2025</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <main class="catalog" aria-label="consume catalog">
-        <article class="product" id="releases-2026">
-            <section class="product-copy" aria-label="make a wish">
-                <p class="product-kicker">single (2026)</p>
-                <h1>MAKE A WISH</h1>
-                <p class="credits">eyeds ft sincewhn, prod. eyeds &amp; sincewhn</p>
-                <div class="player" data-track="2424256314">
-                    <button class="player-toggle" type="button" aria-label="Play make a wish" disabled>
-                        <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l10 6-10 6z" /></svg>
-                        <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0h4v12H1zM7 0h4v12H7z" /></svg>
-                    </button>
-                    <input class="player-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek make a wish" disabled />
-                    <span class="player-time">0:00 / 0:00</span>
+        <section class="releases" id="releases-2026" aria-label="Tracks 1 to 4">
+            <article class="product" id="yo-entiendo">
+                <div class="product-copy">
+                    <time datetime="2026-12-08">8 December 2026</time>
+                    <h2>YO ENTIENDO</h2>
+                    <div class="player" data-track="2452223970"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/yo-entiendo">soundcloud</a></p>
                 </div>
-                <p class="stream">
-                    stream on <a href="https://soundcloud.com/eyedscyou/eyeds-make-a-wish-ft-sincewhen">soundcloud</a>
-                </p>
-            </section>
-            <figure class="product-photo">
-                <img src="covers/make-a-wish.jpg" alt="make a wish cover art" width="1024" height="1024" />
-            </figure>
-        </article>
+                <img class="product-photo" src="covers/yo-entiendo.jpg" alt="YO ENTIENDO cover art" width="500" height="500" />
+            </article>
 
-        <article class="product" id="fake">
-            <section class="product-copy" aria-label="fake">
-                <p class="product-kicker">single (2026)</p>
-                <h2>FAKE</h2>
-                <p class="credits">eyeds ft yung berry, prod. eyeds</p>
-                <div class="player" data-track="2409497793">
-                    <button class="player-toggle" type="button" aria-label="Play fake" disabled>
-                        <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l10 6-10 6z" /></svg>
-                        <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0h4v12H1zM7 0h4v12H7z" /></svg>
-                    </button>
-                    <input class="player-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek fake" disabled />
-                    <span class="player-time">0:00 / 0:00</span>
+            <article class="product" id="figure-it-out">
+                <div class="product-copy">
+                    <time datetime="2026-11-25">25 November 2026</time>
+                    <h2>Figure it out</h2>
+                    <div class="player" data-track="2444634798"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/figure-it-out">soundcloud</a></p>
                 </div>
-                <p class="stream">
-                    stream on <a href="https://soundcloud.com/eyedscyou/all-the-same-ft-yung-bery-prod">soundcloud</a>
-                </p>
-            </section>
-            <figure class="product-photo">
-                <img src="covers/fake.jpg" alt="fake cover art" width="1024" height="1024" loading="lazy" />
-            </figure>
-        </article>
+                <img class="product-photo" src="covers/figure-it-out.jpg" alt="Figure it out cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="x3-me">
+                <div class="product-copy">
+                    <time datetime="2026-11-13">13 November 2026</time>
+                    <h2>x3 / me</h2>
+                    <div class="player" data-track="2437165281"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/eyeds-x3">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/x3-me.jpg" alt="x3 / me cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="thats-lost">
+                <div class="product-copy">
+                    <time datetime="2026-10-27">27 October 2026</time>
+                    <h2>Thats lost</h2>
+                    <div class="player" data-track="2426737314"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/thats-lost-prod-me">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/thats-lost.jpg" alt="Thats lost cover art" width="500" height="500" loading="lazy" />
+            </article>
+        </section>
+
+        <section class="releases" id="releases-2" aria-label="Tracks 5 to 8">
+            <article class="product" id="make-a-wish">
+                <div class="product-copy">
+                    <time datetime="2026-10-22">22 October 2026</time>
+                    <h2>Eyeds - Make a wish ft sincewhn (prod eyeds &amp; sincewhn)</h2>
+                    <div class="player" data-track="2424256314"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/eyeds-make-a-wish-ft-sincewhen">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/make-a-wish.jpg" alt="Eyeds - Make a wish ft sincewhn (prod eyeds &amp; sincewhn) cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="fake">
+                <div class="product-copy">
+                    <time datetime="2026-09-28">28 September 2026</time>
+                    <h2>Fake ft yung berry (prod eyeds)</h2>
+                    <div class="player" data-track="2409497793"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/all-the-same-ft-yung-bery-prod">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/fake.jpg" alt="Fake ft yung berry (prod eyeds) cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="fever-demo">
+                <div class="product-copy">
+                    <time datetime="2026-09-07">7 September 2026</time>
+                    <h2>Fever demo</h2>
+                    <div class="player" data-track="2395851348"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/fever-prod-me">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/fever-demo.jpg" alt="Fever demo cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="rose">
+                <div class="product-copy">
+                    <time datetime="2026-09-07">7 September 2026</time>
+                    <h2>Eyeds - Rosé (Prod me)</h2>
+                    <div class="player" data-track="2395764141"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/eyeds-rose-prod-me">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/rose.jpg" alt="Eyeds - Rosé (Prod me) cover art" width="500" height="500" loading="lazy" />
+            </article>
+        </section>
+
+        <section class="releases" id="releases-3" aria-label="Tracks 9 to 12">
+            <article class="product" id="got-to-get">
+                <div class="product-copy">
+                    <time datetime="2026-08-03">3 August 2026</time>
+                    <h2>Eyeds - Got to get (Prod Me)</h2>
+                    <div class="player" data-track="2374534211"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/eyeds-got-to-get">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/got-to-get.jpg" alt="Eyeds - Got to get (Prod Me) cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="my-friend">
+                <div class="product-copy">
+                    <time datetime="2026-05-01">1 May 2026</time>
+                    <h2>my friend</h2>
+                    <div class="player" data-track="2312973020"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/my-friend">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/my-friend.jpg" alt="my friend cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="mission">
+                <div class="product-copy">
+                    <time datetime="2026-05-01">1 May 2026</time>
+                    <h2>Eyeds - Mission (prod. eyeds)</h2>
+                    <div class="player" data-track="2312949068"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/eyeds-mission-prod-eyeds">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/mission.jpg" alt="Eyeds - Mission (prod. eyeds) cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="snowtime">
+                <div class="product-copy">
+                    <time datetime="2026-04-04">4 April 2026</time>
+                    <h2>Dialgadiad - Snowtime</h2>
+                    <div class="player" data-track="2296257818"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/dialgadiad-snowtime">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/snowtime.jpg" alt="Dialgadiad - Snowtime cover art" width="500" height="500" loading="lazy" />
+            </article>
+        </section>
+
+        <section class="releases" id="releases-2025" aria-label="Tracks 13 to 16">
+            <article class="product" id="ids-radio-saintgermane">
+                <div class="product-copy">
+                    <time datetime="2026-03-03">3 March 2026</time>
+                    <h2>ids radio w/ Saintgermane 03062026</h2>
+                    <div class="player" data-track="2312965472"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/ids-radio-w-saintgermane">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/ids-radio-saintgermane.jpg" alt="ids radio w/ Saintgermane 03062026 cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="phase-me">
+                <div class="product-copy">
+                    <time datetime="2025-12-26">26 December 2025</time>
+                    <h2>Baneaftrdark - Phase Me[LIVE IN LOS ANGELES 23.10.25]</h2>
+                    <div class="player" data-track="2236648517"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/phase-melive-in-los-angles">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/phase-me.jpg" alt="Baneaftrdark - Phase Me[LIVE IN LOS ANGELES 23.10.25] cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="3eyes">
+                <div class="product-copy">
+                    <time datetime="2025-10-05">5 October 2025</time>
+                    <h2>EYEDS - 3EYES (prod. rabbitnico)</h2>
+                    <div class="player" data-track="2182691987"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/dialgadiad-3eyes-prod-nicorogers">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/3eyes.jpg" alt="EYEDS - 3EYES (prod. rabbitnico) cover art" width="500" height="500" loading="lazy" />
+            </article>
+
+            <article class="product" id="evey">
+                <div class="product-copy">
+                    <time datetime="2025-07-24">24 July 2025</time>
+                    <h2>Evey</h2>
+                    <div class="player" data-track="2136032895"></div>
+                    <p class="stream"><a href="https://soundcloud.com/eyedscyou/evey">soundcloud</a></p>
+                </div>
+                <img class="product-photo" src="covers/evey.jpg" alt="Evey cover art" width="500" height="500" loading="lazy" />
+            </article>
+        </section>
     </main>
+
+    <nav class="page-nav" aria-label="Track pages">
+        <a href="#releases-2026" aria-current="page">01</a>
+        <a href="#releases-2">02</a>
+        <a href="#releases-3">03</a>
+        <a href="#releases-2025">04</a>
+    </nav>
+
+    <template id="player-controls">
+        <button class="player-toggle" type="button" disabled>
+            <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l10 6-10 6z" /></svg>
+            <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0h4v12H1zM7 0h4v12H7z" /></svg>
+        </button>
+        <input class="player-seek" type="range" min="0" max="100" step="0.1" value="0" disabled />
+        <span class="player-time">0:00 / –:––</span>
+    </template>
+
+    <script>
+        const pageLinks = document.querySelectorAll('.page-nav a');
+        const pageObserver = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                for (const link of pageLinks) {
+                    if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'page');
+                    else link.removeAttribute('aria-current');
+                }
+            }
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        document.querySelectorAll('.releases').forEach((page) => pageObserver.observe(page));
+    </script>
 
     <script src="https://w.soundcloud.com/player/api.js"></script>
     <script>
-        const players = [...document.querySelectorAll('.player')];
+        const controls = document.querySelector('#player-controls');
+        let activeWidget;
 
         function formatTime(ms) {
             const whole = Math.floor((ms || 0) / 1000);
             return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
         }
 
-        players.forEach((player) => {
+        function loadPlayer(player) {
             const toggle = player.querySelector('.player-toggle');
             const seek = player.querySelector('.player-seek');
             const time = player.querySelector('.player-time');
-            const title = toggle.getAttribute('aria-label').replace(/^Play /, '');
+            const title = player.closest('.product').querySelector('h2').textContent;
             let duration = 0;
             let position = 0;
 
@@ -423,7 +653,6 @@
             player.appendChild(frame);
 
             const widget = SC.Widget(frame);
-            player.widget = widget;
 
             function render() {
                 const progress = duration ? (position / duration) * 100 : 0;
@@ -452,7 +681,8 @@
             });
 
             widget.bind(SC.Widget.Events.PLAY, () => {
-                players.forEach((other) => other !== player && other.widget.pause());
+                if (activeWidget && activeWidget !== widget) activeWidget.pause();
+                activeWidget = widget;
                 setPlaying(true);
             });
 
@@ -471,7 +701,25 @@
                 widget.seekTo(position);
                 render();
             });
-        });
+        }
+
+        if (window.SC?.Widget) {
+            const observer = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    observer.unobserve(entry.target);
+                    loadPlayer(entry.target);
+                }
+            }, { rootMargin: '180px 0px' });
+
+            document.querySelectorAll('.player').forEach((player) => {
+                const title = player.closest('.product').querySelector('h2').textContent;
+                player.append(controls.content.cloneNode(true));
+                player.querySelector('.player-toggle').setAttribute('aria-label', `Play ${title}`);
+                player.querySelector('.player-seek').setAttribute('aria-label', `Seek ${title}`);
+                observer.observe(player);
+            });
+        }
     </script>
     <script src="router.js"></script>
 </body>

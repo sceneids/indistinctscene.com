@@ -21,7 +21,7 @@
 
   // Prefetch on hover only, let browser handle all navigation normally
   document.addEventListener('mouseenter', (e) => {
-    const link = e.target.closest('a');
+    const link = e.target.closest?.('a');
     if (!link) return;
     const href = link.getAttribute('href');
     if (href && isInternal(href) && !href.startsWith('#') && (href.endsWith('.html') || href.startsWith('/'))) {
