@@ -104,20 +104,6 @@
             }
         }
 
-        /* The plate is deliberately stretched sideways into a band (object-fit: fill); the 17vw cap keeps it wider than its natural shape on narrow screens. */
-        .stripe {
-            position: fixed;
-            left: 0;
-            top: 50%;
-            z-index: 1;
-            width: 100%;
-            height: min(clamp(90px, 18vh, 150px), 17vw);
-            object-fit: fill;
-            transform: translateY(-50%);
-            pointer-events: none;
-            user-select: none;
-        }
-
         /*
             The word wheel: five words stacked through the middle of the page.
             data-pos is each word's slot (-2 top ... 0 centre ... 2 bottom);
@@ -240,8 +226,6 @@
             </svg>
         </a>
     </div>
-
-    <img class="stripe" src="id-plate.png" alt="" aria-hidden="true" />
 
     <main aria-label="Indistinct Scene">
         <nav class="wheel" aria-label="Site sections">
