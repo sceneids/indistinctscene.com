@@ -30,13 +30,13 @@ body {
 .site-home-i:focus-visible,
 .center-i:hover,
 .center-i:focus-visible {
-  color: #000;
-  background: #fff;
+  background: #000;
+  filter: invert(1);
   text-decoration: none;
 }
 
 .site-home-i:focus-visible,
 .center-i:focus-visible {
-  outline: 1px solid #fff;
+  outline: 1px solid #000;
   outline-offset: 4px;
 }
