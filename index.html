@@ -186,13 +186,17 @@
 
         .wheel-item:not([data-pos="0"]):hover,
         .wheel-item:not([data-pos="0"]):focus-visible {
-            color: #000;
-            background: #fff;
+            background: #000;
+            filter: invert(1);
         }
 
         .wheel-item:focus-visible {
             outline: 1px solid #fff;
             outline-offset: 4px;
+        }
+
+        .wheel-item:not([data-pos="0"]):focus-visible {
+            outline-color: #000;
         }
 
         @media (prefers-reduced-motion: reduce) {
